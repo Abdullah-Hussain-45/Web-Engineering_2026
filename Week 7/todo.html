@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+</head>
+<body>
+
+  <!-- 1. HTML: an <input>, an Add <button>, a <ul id="list"> -->
+  <form id="todo-form">
+    <input id="task" type="text" placeholder="A task" />
+    <button type="submit" id="add-btn">Add</button>
+  </form>
+  <ul id="list"></ul>
+
+  <script>
+    // 2. Load todos from "todos" key (empty array if null)
+    let todos = JSON.parse(localStorage.getItem("todos")) ?? [];
+
+    const list = document.querySelector("#list");
+    const input = document.querySelector("#task");
+    const form = document.querySelector("#todo-form");
+
+    // 3. Write function show() wipe the <ul>, loop todos, createElement("li"), append
+    function show() {
+      list.replaceChildren();
+
+      todos.forEach((todoText, index) => {
+        const li = document.createElement("li");
+        li.textContent = todoText + " ";
+
+        // Delete button (Stretch Goal)
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.addEventListener("click", () => {
+          todos.splice(index, 1);
+          save();
+          show();
+        });
+
+        li.append(deleteBtn);
+        list.append(li);
+      });
+    }
+
+    // 4. Write function save() — setItem("todos", JSON.stringify(todos))
+    function save() {
+      localStorage.setItem("todos", JSON.stringify(todos));
+    }
+
+    // 5. On Add submit/click: trim input, push onto todos, save(), show(), clear input
+    form.addEventListener("submit", (e) => {
+      e.preventDefault(); // Prevents page reload on form submit
+
+      const text = input.value.trim();
+      if (!text) return;
+
+      todos.push(text);
+      save();
+      show();
+      input.value = "";
+    });
+
+    // 6. Call show() once at bottom so refresh paints the old list
+    show();
+  </script>
+
+</body>
+</html>

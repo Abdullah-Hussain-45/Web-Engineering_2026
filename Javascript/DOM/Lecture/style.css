@@ -1,0 +1,11 @@
+#heading1{
+    background-color: beige;
+}
+.box{
+    background-color: burlywood;
+    padding: 20px;
+    border: 8px solid black;
+    margin: 3px;
+    text-align: center;
+    width:auto;
+}

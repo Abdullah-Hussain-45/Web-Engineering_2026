@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple to-do</title>
+</head>
+<body>
+  <h1>My tasks</h1>
+  <input id="task" placeholder="e.g. Buy milk" />
+  <button type="button" id="add">Add</button>
+  <ul id="list"></ul>
+
+  <script>
+    const input = document.querySelector("#task");
+    const list = document.querySelector("#list");
+    const add = document.querySelector("#add");
+
+    // 1. LOAD — one key, a whole array
+    let todos = JSON.parse(localStorage.getItem("todos")) ?? [];
+
+    // 2. SHOW — turn the array into <li>s
+    function show() {
+      list.replaceChildren();
+      for (let i = 0; i < todos.length; i++) {
+        const li = document.createElement("li");
+        li.textContent = todos[i] + " ";
+
+        const del = document.createElement("button");
+        del.type = "button";
+        del.textContent = "x";
+        del.addEventListener("click", () => {
+          todos.splice(i, 1); // remove this one
+          save();
+          show();
+        });
+
+        li.append(del);
+        list.append(li);
+      }
+    }
+
+    // 3. SAVE — pack the array into a string
+    function save() {
+      localStorage.setItem("todos", JSON.stringify(todos));
+    }
+
+    // 4. ADD
+    add.addEventListener("click", () => {
+      const text = input.value.trim();
+      if (!text) return;
+      todos.push(text);
+      input.value = "";
+      save();
+      show();
+    });
+
+    show(); // paint whatever we loaded
+  </script>
+</body>
+</html>

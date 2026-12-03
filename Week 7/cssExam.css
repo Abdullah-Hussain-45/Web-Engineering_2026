@@ -1,0 +1,16 @@
+body{
+    background-color: darkgrey;
+}
+nav ul{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    flex-direction: row;
+    border: 5px solid black;
+
+}
+.box img{
+    width: 100px;
+    height: 100px;
+    border-radius: 100%;
+}
